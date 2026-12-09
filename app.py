@@ -54,4 +54,42 @@ fig.add_trace(
 fig.update_geos(fitbounds="locations", visible=False)
 fig.update_layout(template="plotly_dark", height=600, margin=dict(l=0, r=0, t=10, b=0))
 
-st.plotly_chart(fig, use_container_width=True)
+fig.update_layout(clickmode="event+select")
+
+st.markdown("**Haz clic en un estado del mapa** (o elígelo en la lista) para ver su ficha.")
+evento = st.plotly_chart(
+    fig, use_container_width=True, on_select="rerun", selection_mode="points", key="mapa"
+)
+
+# Estado elegido: el del clic si existe; si no, el de la lista
+lista = sorted(por_estado["estado"])
+clic = None
+if evento and evento.selection.points:
+    clic = evento.selection.points[0].get("location")
+
+elegido = st.selectbox(
+    "Estado",
+    lista,
+    index=lista.index(clic) if clic in lista else lista.index("SP"),
+)
+
+# Ficha del estado
+fila = por_estado[por_estado["estado"] == elegido].iloc[0]
+historial = estado_mes[estado_mes["estado"] == elegido]
+
+st.subheader(f"Ficha de {elegido}")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Gasolina (R$/L)", f"{fila['gasolina']:.2f}")
+c2.metric("Etanol (R$/L)", f"{fila['etanol']:.2f}")
+if pd.isna(fila["relacion"]):
+    c3.metric("Relación etanol/gasolina", "sin dato confiable")
+else:
+    c3.metric("Relación etanol/gasolina", f"{fila['relacion']:.1f} %")
+c4.metric("Estaciones con etanol", int(fila["est_etanol"]))
+
+fig2 = px.line(
+    historial, x="mes", y=["gasolina", "etanol"], markers=True,
+    labels={"mes": "Mes de 2026 (1 = enero)", "value": "R$ por litro", "variable": "Producto"},
+)
+fig2.update_layout(template="plotly_dark", height=350, title=f"Evolución mensual en {elegido}")
+st.plotly_chart(fig2, use_container_width=True)
