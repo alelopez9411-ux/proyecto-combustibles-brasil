@@ -33,7 +33,9 @@ fig = px.choropleth(
     featureidkey="properties.sigla",
     color="relacion",
     color_continuous_scale="Tealgrn",
-    hover_data={"gasolina": True, "etanol": True, "est_etanol": True, "estado": False},
+    hover_name="estado",
+    hover_data={"gasolina": ":.2f", "etanol": ":.2f", "est_etanol": True, "relacion": ":.1f", "estado": False},
+    labels={"gasolina": "Gasolina R$/L", "etanol": "Etanol R$/L", "est_etanol": "Estaciones con etanol", "relacion": "Relación %"},
 )
 
 # Capa gris: estados con menos de 20 estaciones que venden etanol
