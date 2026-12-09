@@ -1,5 +1,7 @@
 # ⛽ Combustibles en Brasil: ¿por qué el mismo litro cuesta distinto según dónde estés?
 
+### 🚀 [Ver la app en vivo](https://proyecto-combustibles-brasil.streamlit.app)
+
 Proyecto de análisis de datos con **Python, SQL y estadística** sobre más de **340.000 precios reales** de gasolina y etanol en estaciones de servicio de Brasil (enero a julio de 2026). Los datos vienen de la agencia reguladora ANP y se cruzan con el **dólar, la Selic y el IPCA** del Banco Central de Brasil.
 
 > **Pregunta central:** ¿qué explica la diferencia de precio de los combustibles entre regiones, marcas y meses, y qué relación tiene con la economía y la logística?
@@ -83,7 +85,7 @@ Los datos no se incluyen en el repositorio por su tamaño; se descargan de las f
 - [x] Exploración y consultas SQL
 - [x] Cruce con dólar, Selic e IPCA
 - [x] Mapas por estado con control de muestra mínima
-- [ ] App interactiva (clic en un estado y ver su ficha de datos)
+- [x] App interactiva en Streamlit (clic en un estado y ver su ficha de datos)
 - [ ] Modelo de machine learning para explicar el precio por ciudad, marca y producto
 - [ ] Capítulo de logística: diésel y costo de mover mercancía entre regiones
 - [ ] Dashboard en Power BI y tablas en Excel
