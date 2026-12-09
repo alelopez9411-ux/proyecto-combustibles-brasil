@@ -40,6 +40,27 @@ Mapas coropléticos interactivos con **Plotly** y la malla oficial de estados de
 **Regla de muestra mínima:** la relación solo se calcula en estados con **al menos 20 estaciones que venden etanol**. Quedan en gris **Acre (17), Roraima (10) y Amapá (5)**. En Amapá, por ejemplo, la relación daba 91,2 % pero se apoyaba en solo 5 estaciones. El umbral de 20 es un criterio del análisis, no una regla estadística formal.
 
 ---
+## 🤖 Modelo: ¿qué explica el precio de la gasolina?
+
+**Pregunta:** ¿cuánto del precio se puede predecir sabiendo solo *dónde* (estado, municipio) y *quién* (bandera)?
+
+**Método:** regresión Ridge con variables categóricas (one-hot), entrenada con **enero a mayo** (90.535 registros) y evaluada con **junio y julio** (39.266), meses que el modelo nunca vio. Métrica: error absoluto medio (MAE) en R$ por litro, comparada contra líneas base simples.
+
+| Variables usadas | Error (R$/L) |
+|---|---:|
+| Promedio de Brasil (base) | 0,317 |
+| Solo bandera | 0,310 |
+| Solo estado (base) | 0,264 |
+| Estado + bandera | 0,259 |
+| Solo municipio | 0,220 |
+| Municipio + bandera | **0,214** |
+
+**Lecturas:**
+- El modelo reduce el error un **19 %** frente a la base por estado y un **33 %** frente al promedio de Brasil.
+- **El municipio pesa más que el estado**, y la **bandera casi no aporta** (menos de 0,006 R$/L sobre la ubicación).
+- Incluir el mes como número **empeoró** el error (0,344): la tendencia de enero a abril se extrapoló mal a junio y julio. Se retiró del modelo.
+
+**Límites:** son asociaciones, no causas; "municipio" agrupa factores que no medimos (distancia a refinerías, competencia, impuestos locales); la bandera y la ubicación están entrelazadas; solo hay 7 meses y 2 de prueba; el error incluye el cambio general de nivel de precios entre periodos; no se probaron modelos no lineales.
 
 ## 🧰 Qué se hizo
 
@@ -86,7 +107,7 @@ Los datos no se incluyen en el repositorio por su tamaño; se descargan de las f
 - [x] Cruce con dólar, Selic e IPCA
 - [x] Mapas por estado con control de muestra mínima
 - [x] App interactiva en Streamlit (clic en un estado y ver su ficha de datos)
-- [ ] Modelo de machine learning para explicar el precio por ciudad, marca y producto
+- [x] Modelo de machine learning (versión 1: regresión Ridge, ubicación vs. bandera)
 - [ ] Capítulo de logística: diésel y costo de mover mercancía entre regiones
 - [ ] Dashboard en Power BI y tablas en Excel
 - [ ] Presentación del proyecto
