@@ -73,6 +73,24 @@ Mapas coropléticos interactivos con **Plotly** y la malla oficial de estados de
 7. **Mapas por estado:** gasolina y relación etanol/gasolina, con control de calidad de la muestra.
 
 ---
+## 🚛 Logística: diésel vs gasolina
+
+Se sumaron **153.994 registros de diésel** (7 archivos mensuales, total verificado contra la suma de cada archivo): DIESEL S10 (90.433), DIESEL (53.681) y GNV (9.880; se excluyó por estar en otra unidad de medida).
+
+Pregunta: ¿los estados donde la gasolina es cara también tienen el diésel caro, algo que apuntaría a un costo de mover mercancía?
+
+| Muestra | Estados | Pearson | Spearman |
+|---|---:|---:|---:|
+| Todos los estados | 27 | 0,72 | 0,54 |
+| Solo estados con ≥20 estaciones de diésel | 25 | 0,54 | 0,42 |
+
+**Lectura honesta:** la relación es positiva pero **baja bastante al exigir muestra mínima** (se salen Acre y Roraima, con 19 y 14 estaciones), así que parte de la fuerza venía de estados con pocos datos. Es una **asociación entre promedios de 27 estados**, no una prueba de que el costo logístico cause el precio.
+
+## 📊 Excel
+
+El libro `excel/combustibles_excel.xlsx` resume el análisis con **tablas de Excel, fórmulas** (`INDEX/MATCH`, `SUMIFS`, `AVERAGEIFS`, `CORREL`, `RANK`), **formato condicional**, una **ficha por estado** con lista desplegable y tres gráficos. La regla de ≥20 estaciones está hecha con fórmulas.
+
+---
 
 ## 📁 Estructura
 
@@ -106,10 +124,11 @@ Los datos no se incluyen en el repositorio por su tamaño; se descargan de las f
 - [x] Exploración y consultas SQL
 - [x] Cruce con dólar, Selic e IPCA
 - [x] Mapas por estado con control de muestra mínima
-- [x] App interactiva en Streamlit (clic en un estado y ver su ficha de datos)
-- [x] Modelo de machine learning (versión 1: regresión Ridge, ubicación vs. bandera)
-- [ ] Capítulo de logística: diésel y costo de mover mercancía entre regiones
-- [ ] Dashboard en Power BI y tablas en Excel
+- [x] App interactiva (clic en un estado y ver su ficha de datos)
+- [x] Modelo de machine learning para explicar el precio por ciudad, marca y producto
+- [x] Capítulo de logística: diésel y costo de mover mercancía entre regiones
+- [x] Tablas en Excel
+- [ ] Dashboard en Power BI
 - [ ] Presentación del proyecto
 
 ---
