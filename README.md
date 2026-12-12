@@ -1,6 +1,6 @@
 # ⛽ Combustibles en Brasil: ¿por qué el mismo litro cuesta distinto según dónde estés?
 
-**[📊 Ver dashboard interactivo](https://alelopez9411-ux.github.io/proyecto-combustibles-brasil/)** · **[🚀 Ver app en vivo](https://proyecto-combustibles-brasil.streamlit.app)**
+**[📊 Ver dashboard interactivo](https://alelopez9411-ux.github.io/proyecto-combustibles-brasil/)** 
 
 ### 🚀 [Ver la app en vivo](https://proyecto-combustibles-brasil.streamlit.app)
 
