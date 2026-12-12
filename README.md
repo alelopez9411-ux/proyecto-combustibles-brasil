@@ -1,3 +1,6 @@
+<p align="center"><img src="docs/img/banner_combustibles.svg" alt="Combustibles en Brasil" width="100%"></p>
+
+
 # ⛽ Combustibles en Brasil: ¿por qué el mismo litro cuesta distinto según dónde estés?
 
 ![Relación etanol/gasolina por estado](docs/img/mapa_relacion_etanol.png)
